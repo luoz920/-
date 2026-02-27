@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configuration
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-config.dtd">
+<configuration>
+    <settings>
+        <!-- 开启驼峰命名：数据库列a_column → POJO属性aColumn -->
+        <setting name="mapUnderscoreToCamelCase" value="true"/>
+    </settings>
+    <environments default="development">
+        <environment id="development">
+            <transactionManager type="jdbc"/>
+            <dataSource type="pooled">
+                <property name="driver" value="com.mysql.cj.jdbc.Driver"/>
+                <property name="url" value="jdbc:mysql://localhost:3306/mxjava?characterEncoding=utf-8"/>
+                <property name="username" value="root"/>
+                <property name="password" value="luoz"/>
+            </dataSource>
+        </environment>
+    </environments>
+    <mappers>
+        <!--mapper.xml所在的位置-->
+        <mapper resource="SysUserMapper.xml"/>
+    </mappers>
+</configuration>
